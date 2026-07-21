@@ -164,6 +164,8 @@ export class GrainClient {
     const res = await this.requestRaw({
       method: "GET",
       path: `/_/public-api/v2/recordings/${encodeURIComponent(recordingId)}/transcript.${format}`,
+      // These endpoints return text/plain|vtt|srt; the default JSON Accept 406s.
+      headers: { accept: "*/*" },
     });
     return res.text();
   }
@@ -176,6 +178,8 @@ export class GrainClient {
     return this.requestRaw({
       method: "GET",
       path: `/_/public-api/v2/recordings/${encodeURIComponent(recordingId)}/download`,
+      // Media (video/audio) responses would 406 under an application/json Accept.
+      headers: { accept: "*/*" },
       signal,
     });
   }

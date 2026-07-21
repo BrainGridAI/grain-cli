@@ -100,6 +100,9 @@ describe("GrainClient request shaping", () => {
       "https://api.grain.com/_/public-api/v2/recordings/rec-1/transcript.srt",
     );
     expect(calls[0]!.init.method).toBe("GET");
+    // Text/media endpoints must not send an application/json Accept (would 406).
+    const headers = calls[0]!.init.headers as Record<string, string>;
+    expect(headers["accept"]).toBe("*/*");
   });
 });
 
